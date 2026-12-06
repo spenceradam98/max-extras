@@ -38,7 +38,7 @@ jobs:
   build:
     needs: plan
     name: ${{ matrix.slug }}
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -60,7 +60,7 @@ jobs:
   dmg:
     needs: [plan, build]
     if: always() && needs.plan.result == 'success'
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
