@@ -1,0 +1,88 @@
+# Builds every plugin listed in plugins.tsv for macOS (universal Intel + Apple Silicon, macOS 11+) straight from its own
+# repo, then packs them into one .dmg: MAX Extras, the add-on tier that sits on top of the MAX Engines suite.
+# A plugin that fails to build is left out and listed in the run summary; the .dmg is still made from the rest.
+# Run it from the Actions tab ("Run workflow"), or push a tag like v1.0.0 to also attach the .dmg to a GitHub release.
+name: Build MAX Extras .dmg
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      plugins:
+        description: "Plugins to build: all, or slugs from plugins.tsv separated by spaces"
+        default: all
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          PICK: ${{ inputs.plugins || 'all' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          pick = os.environ["PICK"].split()
+          rows = [l.rstrip("\n").split("\t") for l in open("plugins.tsv") if l.strip() and not l.startswith("#")]
+          rows = [r for r in rows if pick == ["all"] or r[0] in pick]
+          print("matrix=" + json.dumps({"include": [{"slug": r[0], "repo": r[1]} for r in rows]}))
+          PY
+
+  build:
+    needs: plan
+    name: ${{ matrix.slug }}
+    runs-on: macos-14
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (universal, macOS 11.0+)
+        run: |
+          brew install ninja >/dev/null 2>&1 || true
+          scripts/build_plugin.sh "${{ matrix.slug }}" "${{ matrix.repo }}" "$RUNNER_TEMP/out"
+          # tar keeps the bundles' symlinks and permissions, which upload-artifact drops
+          tar -C "$RUNNER_TEMP/out" -czf "$RUNNER_TEMP/${{ matrix.slug }}.tgz" "${{ matrix.slug }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-${{ matrix.slug }}
+          path: ${{ runner.temp }}/${{ matrix.slug }}.tgz
+          retention-days: 7
+
+  dmg:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success'
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plugin-*
+          path: ${{ runner.temp }}/tgz
+          merge-multiple: true
+      - name: Make the .dmg
+        run: |
+          mkdir -p "$RUNNER_TEMP/built"
+          for t in "$RUNNER_TEMP"/tgz/*.tgz; do [ -e "$t" ] && tar -C "$RUNNER_TEMP/built" -xzf "$t"; done
+          packaging/macos/make_dmg.sh "$RUNNER_TEMP/built" "${GITHUB_REF_NAME#v}"
+          { echo '```'; cat dist/build-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MAX-Extras-macOS-dmg
+          path: |
+            dist/*.dmg
+            dist/build-report.txt
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dmg
+            dist/build-report.txt

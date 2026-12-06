@@ -1,0 +1,61 @@
+# slug	github repo (under spenceradam98)	installer folder	what it does
+paisley-synth	paisley-synth-psychedelic-synth	Instruments/Synths	Psychedelic synth, lots of presets
+emerald-haze	emerald-haze-Wizard-of-Oz-psychedelic-instrument	Instruments/Synths	Wizard of Oz themed psychedelic storybook synth
+vac-lead	vac-lead-90s-rave-hoover-lead-with-pitch-dives	Instruments/Synths	90s rave "hoover" lead: detuned stack with pitch dives
+bleep-cellar	bleep-cellar-90s-rave-sine-bleeps-and-deep-sine-sub	Instruments/Synths	Bleep-and-bass: sine/square bleeps over a deep sine sub
+siren-box	siren-box-dub-siren-synth-with-a-built-in-dub-echo	Instruments/Synths	Dub siren / laser / zap synth with built-in echo
+speak-chip	speak-chip-robot-speech-chip-voice-that-sings-typed-lyrics	Instruments/Synths	Robot speech-chip voice that sings typed lyrics
+fretwire	fretwire-guitar-synth	Instruments/Synths	Guitar synth: play synths from a guitar input
+boogie-low	boogie-low-squelchy-funk-bass-synth	Instruments/Bass	Squelchy mono electrofunk bass synth
+tar-pit	tar-pit-rolling-detuned-saw-jungle-DnB-bass	Instruments/Bass	Detuned-saw rolling jungle / DnB bass
+low-orbit	low-orbit-tuned-sub-boom	Instruments/Bass	Tuned sub boom: kick and bass in one note
+upright-roll	upright-roll-modelled-double-bass-for-jazzy-jungle-and-dub	Instruments/Bass	Modelled double bass for jazzy jungle and dub
+piano-rush	piano-rush-rave-and-garage-stabs	Instruments/Keys	Rave/garage stabs: house piano, organ bass, orch hits
+bubble-organ	bubble-organ-drawbar-organ-with-a-bubble-chord-pattern	Instruments/Keys	Drawbar organ that plays the reggae skank/bubble
+tine-room	tine-room-tine-electric-piano-for-garage-liquid-chords	Instruments/Keys	Tine electric piano for garage / liquid chords
+clatter-keys	clatter-keys-clav-style-plucked-funk-keys	Instruments/Keys	Clav-style plucked funk keys
+breath-reed	breath-reed-free-reed-blown-keys-	Instruments/Keys	Free-reed blown keyboard for dub melodies
+crate12	crate12-SP-1200-emulator	Instruments/Drums and Samplers	12-bit SP-1200 style sampling drum machine
+drum-foundry	drum-foundry---90s-rompler-and-FM-drum-synth	Instruments/Drums and Samplers	90s rompler / FM drum synth, 8 pads
+chop-shop	chop-shop---transient-slicer-and-beat-repeater	Instruments/Drums and Samplers	Break slicer to MIDI + beat repeater
+kaleido-arp	kaleido-arp-arpeggiator	MIDI	Arpeggiator and step-pattern generator
+amen-mapper	amen-mapper-MIDI-driven-break-player	MIDI	Plays break slices as tempo-locked step patterns
+bassline-draft	bassline-draft-MIDI-tool-that-writes-a-bassline-following-your-chords	MIDI	Writes a bassline that follows your chord track
+chord-pool	chord-pool-MIDI-chord-progression-writer	MIDI	Chord progression writer for garage/jungle/rave/dub
+echo-notes	echo-notes-MIDI-delay-that-repeats-notes-as-MIDI-echoes	MIDI	MIDI delay: repeats notes as new MIDI echoes
+skank-pattern	skank-pattern-MIDI-offbeat-skank-funk-chop-pattern-player	MIDI	Offbeat skank / funk chop / one-drop pattern player
+cc-painter	cc-painter-tempo-synced-MIDI-CC-sweeps	MIDI	Tempo-synced MIDI CC movement for any synth or hardware
+tapehead-echo	tapehead-echo-RE-201-tape-echo	FX/Space	RE-201 style tape echo + spring reverb
+mesmer-spring	mesmer-spring-spring-reverb	FX/Space	Spring reverb with chorus/flanger and delay
+throw-switch	throw-switch-dub-throw-hit-a-pad-to-send-into-echo-and-reverb	FX/Space	Dub throw: hit a pad, send to echo + reverb
+dust-mote	dust-mote---granular-micro-looper	FX/Space	Granular micro-looper and cloud generator
+comma-harmonizer	comma-harmonizer-guitar-harmonizer	FX/Guitar	Guitar harmonizer + microtonal tuning
+halo-bloom	halo-bloom---infinite-sustainer-and-feedback-simulator	FX/Guitar	Infinite sustainer / amp feedback simulator
+velvet-fuzz	velvet-fuzz---reverse-reverb-and-gated-fuzz	FX/Guitar	Shoegaze reverse reverb + gated fuzz
+quack-pedal	quack-pedal-envelope-filter-auto-wah-for-bass-clav-and-guitar	FX/Guitar	Envelope filter (auto-wah) for bass, clav, guitar
+mouthpiece	mouthpiece-vocoder-with-300-presets	FX/Vocal	Vocoder with 4 engines and 300+ presets
+driftglass	driftglass-dreampop-vocal-processor	FX/Vocal	Dream pop / shoegaze vocal processor
+snap-tune	snap-tune-hard-tune-vocal-pitch-correction	FX/Vocal	Hard-tune pitch correction for vocals
+talk-tube	talk-tube-talkbox-where-MIDI-keys-choose-the-mouth-shape	FX/Vocal	Talkbox: MIDI keys choose the mouth shape
+penumbra	penumbra-space-rock-effects	FX/Colour	Space-rock effects rack (fuzz, ring mod, tape delay...)
+pirate-signal	pirate-signal-makes-audio-sound-like-a-90s-pirate-FM-station	FX/Colour	Makes audio sound like a 90s pirate FM station
+wax-press	wax-press---vinyl-mastering-and-turntable-physics	FX/Colour	Vinyl cutting and playback simulator
+stack-yard	stack-yard-sound-system-speaker-stack-simulator	FX/Colour	Sound system speaker stack / room simulator
+rotary-prism	rotary-prism---binaural-Leslie-and-Doppler-modulator	FX/Modulation	Psychedelic stereo rotary speaker
+rave-phase	rave-phase-90s-rave-phaser-flanger-filter-sweep	FX/Modulation	90s rave phaser / flanger / filter sweep
+step-grid	step-grid---32-step-glitch-sequencer	FX/Rhythm	32-step glitch effect sequencer
+rinse-cycle	rinse-cycle-jungle-break-mangler-reverse-stretch-rolls-	FX/Rhythm	Jungle break mangler (reverse, stretch, rolls)
+shuffle-kit	shuffle-kit-adds-UK-garage-2-step-swing-to-audio	FX/Rhythm	Puts a UK garage 2-step swing on any audio
+pump-room	pump-room-sidechain-style-volume-pump-with-a-drawn-curve	FX/Rhythm	Sidechain-style volume pump with drawn curve
+ghost-lift	ghost-lift-break-processor-that-brings-up-ghost-notes	FX/Rhythm	Break processor that lifts ghost notes
+touchstorm	touchstorm-Kaoss-Pad-style-effects	FX/Rhythm	XY touch-pad effects + loop sampler
+faderhouse	faderhouse-mixing-desk-with-VST-hosting	Mixing and Metering	16-channel British-style console
+iron-bus	iron-bus---console-transformer-and-glue-compressor	Mixing and Metering	Transformer + glue compressor bus processor
+mutiny-mixer	mutiny-mixer-dub-mixing-channel-strip-with-EQ-kills-and-filter	Mixing and Metering	Dub mixing channel strip with kills and filter
+scope-vst	scope-vst-oscilloscope-	Mixing and Metering	Oscilloscope / analyser that can host plugins
+phase-hound	phase-hound---stereo-vectorscope-and-correlation-meter	Mixing and Metering	Stereo vectorscope and correlation meter
+deckrig	deckrig-VST-host-for-DJ-controllers	DJ and Hardware	Two-deck DJ software with VST hosting
+platterbox	platterbox-turntable-looper	DJ and Hardware	Portable turntable emulator with looper
+rm-max	rm-max-DJ-remix-station-effects-unit	DJ and Hardware	Remix-station style DJ effects unit
+outrigger	outrigger-MC-303-controller	DJ and Hardware	Drives a Roland MC-303 as a sound module
+stem-scribe	stem-splitter---stem-splitter-and-audio-to-MIDI-converter	Utilities	Stem splitter + audio-to-MIDI transcriber
